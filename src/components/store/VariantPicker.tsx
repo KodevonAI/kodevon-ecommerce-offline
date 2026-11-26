@@ -33,6 +33,7 @@ export function VariantPicker({
   );
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState<number | null>(null);
+  const [stamp, setStamp] = useState(0);
 
   const sizeVariants = useMemo(
     () => sortSizes(variants.map((v) => v.size)).map((s) => variants.find((v) => v.size === s)!),
@@ -54,6 +55,7 @@ export function VariantPicker({
     if (!variant || room <= 0) return;
     add({ variantId: variant.id, qty: q }, variant.stock);
     setAdded(q);
+    setStamp((n) => n + 1);
     setQty(1);
   }
 
@@ -94,7 +96,7 @@ export function VariantPicker({
 
       {soldOut ? (
         <div className="flex flex-col gap-3">
-          <button type="button" disabled className="h-13 w-full cursor-not-allowed rounded-full bg-shade text-base font-medium text-ink/60">
+          <button type="button" disabled className="h-13 w-full cursor-not-allowed rounded-full bg-shade text-xs font-semibold uppercase tracking-[0.14em] text-ink/70">
             Agotado
           </button>
           <p className="text-sm text-mute">Esta prenda no tiene unidades por ahora.</p>
@@ -141,8 +143,9 @@ export function VariantPicker({
           type="button"
           onClick={onAdd}
           disabled={!variant || room <= 0}
-          className="h-13 flex-1 press rounded-full text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:bg-shade disabled:text-ink/70 disabled:ring-1 disabled:ring-inset disabled:ring-line"
+          className="h-13 flex flex-1 items-center justify-center gap-3 press rounded-full pl-1.5 pr-6 text-xs font-semibold uppercase tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:bg-none disabled:bg-shade disabled:text-ink/70 disabled:shadow-none disabled:ring-1 disabled:ring-inset disabled:ring-line"
         >
+          {variant && room > 0 && <span key={stamp} aria-hidden className={`seal-mark seal-mark--inverse ${stamp ? "seal-stamp" : ""}`}>O</span>}
           {!variant ? "Elige una talla" : room <= 0 ? "Ya tienes todas las unidades" : "Agregar al carrito"}
         </button>
       </div>

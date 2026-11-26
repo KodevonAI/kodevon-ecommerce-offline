@@ -9,9 +9,9 @@ import { ThemeToggle } from "./ThemeToggle";
 export function Header() {
   return (
     <header className="t-header sticky top-0 z-30">
-      <div className="relative mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 md:px-8">
-        <Link href="/" className="wordmark text-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink" aria-label="OFFLINE, inicio">
-          OFFLINE
+      <div className="relative mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 md:px-8">
+        <Link href="/" className="-my-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink" aria-label="Offline, inicio">
+          <span aria-hidden className="logo h-11 md:h-12" />
         </Link>
         <nav aria-label="Principal" className="flex items-center gap-0.5 text-sm md:gap-2">
           <Suspense fallback={null}>

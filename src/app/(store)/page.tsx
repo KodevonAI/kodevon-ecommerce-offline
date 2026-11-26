@@ -1,16 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HowToOrder, Lookbook } from "@/components/store/HomeSections";
+import { HowToOrder } from "@/components/store/HomeSections";
+import { Ribbon } from "@/components/store/Ribbon";
 import { ProductGrid } from "@/components/store/ProductCard";
 import { TrustStrip } from "@/components/store/TrustStrip";
 import { cachedBestsellers, cachedFilters, cachedList } from "@/server/cached";
 
-// Foto decorativa por categoría (slug). Si la categoría no está aquí, la tarjeta queda sin imagen.
+// Foto decorativa por categoría (slug). Si la categoría no está aquí, la fila queda sin imagen.
 const CATEGORY_ART: Record<string, string> = {
   camisetas: "/images/cat-camisetas.webp",
   buzos: "/images/cat-buzos.webp",
   pantalones: "/images/cat-pantalones.webp",
 };
+
+function SectionHead({ id, title, href }: { id: string; title: string; href: string }) {
+  return (
+    <div className="mb-10 flex items-end justify-between gap-4 md:mb-14">
+      <h2 id={id} className="font-wide text-4xl md:text-6xl">{title}</h2>
+      <Link href={href} className="t-nav t-nav--strong shrink-0">Ver todo</Link>
+    </div>
+  );
+}
 
 export default async function HomePage() {
   const [filters, products, bestsellers] = await Promise.all([
@@ -22,60 +32,63 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="px-4 pb-6 pt-16 md:px-8 md:pt-28">
-        <div className="mx-auto max-w-[1100px] text-center">
-          <p className="text-sm font-medium text-[color:var(--accent-link)] md:text-base">Nueva tanda</p>
-          <h1 className="font-wide mx-auto mt-3 max-w-[14ch] text-5xl leading-[1.04] md:text-[84px]">
-            <span className="sr-only">OFFLINE: </span>Ropa para los ratos sin pantalla.
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-mute md:text-xl">
-            Camisetas, buzos y pantalones de tandas cortas. Eliges aquí, confirmamos tu pedido por WhatsApp y acordamos el envío.
+      {/* Hero: solo el logo, a sangre. La foto del hero (/images/hero.webp) queda oculta por ahora. */}
+      <section aria-labelledby="hero-titulo" className="hero env relative isolate flex min-h-[calc(100svh-6.5rem)] flex-col overflow-hidden">
+        <h1 id="hero-titulo" className="sr-only">Offline, marca de ropa para mujer</h1>
+
+        <div className="hero-stage relative flex flex-1 items-center justify-center px-3 py-16 md:px-6">
+          <span aria-hidden className="hero-side hero-side--l">Style<br />branding</span>
+          <span aria-hidden className="logo hero-logo w-[min(84vw,1040px,calc((100svh-22rem)*2.376))]" />
+          <span aria-hidden className="hero-side hero-side--r">Fashion<br />design</span>
+        </div>
+
+        <div className="hero-foot relative grid items-end gap-6 px-4 pb-8 md:grid-cols-3 md:px-8 md:pb-10">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[color:var(--env-mute)] max-md:text-center">
+            Ropa para mujer<span className="mx-3 inline-block h-px w-8 bg-current align-middle" />Desde 2026
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-            <Link href="/tienda" className="press inline-flex h-12 items-center rounded-full px-7 text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
-              Ver tienda
-            </Link>
-            <Link href="/tienda?sale=1" className="text-base font-medium text-[color:var(--accent-link)] underline-offset-4 hover:underline">
-              Ver ofertas <span aria-hidden>›</span>
+          <div className="flex justify-center">
+            <Link
+              href="/tienda"
+              className="press inline-flex h-14 items-center gap-3 rounded-full pl-2 pr-7 text-xs font-semibold uppercase tracking-[0.16em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--env-ink)]"
+            >
+              <span aria-hidden className="seal-mark seal-mark--inverse">O</span>
+              Ver la tienda
             </Link>
           </div>
-        </div>
-        <div className="t-frame relative mx-auto mt-14 aspect-[3/2] max-w-[1440px] md:mt-20 md:aspect-[16/9]">
-          <Image
-            src="/images/hero.webp"
-            alt="Tres mujeres caminando juntas por una calle con árboles, con camiseta oversize, buzo y suéter, y pantalones anchos"
-            fill
-            priority
-            sizes="(min-width: 1440px) 1440px, 100vw"
-            className="object-cover object-[50%_60%]"
-          />
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[color:var(--env-mute)] max-md:text-center md:text-right">
+            Pides aquí · Confirmas por WhatsApp
+          </p>
         </div>
       </section>
 
+      <Ribbon />
+
       {filters.categories.length > 0 && (
-        <nav aria-label="Categorías" className="mx-auto max-w-[1440px] px-4 md:px-8">
-          <ul className="grid gap-4 md:grid-flow-col md:auto-cols-fr">
+        <nav aria-label="Categorías" className="mx-auto max-w-[1440px] px-4 pt-28 md:px-8 md:pt-44">
+          <ul className="t-rule-strong-t">
             {filters.categories.map((c) => {
               const art = Object.hasOwn(CATEGORY_ART, c.slug) ? CATEGORY_ART[c.slug] : undefined;
               return (
-              <li key={c.slug}>
-                <Link
-                  href={`/tienda?category=${encodeURIComponent(c.slug)}`}
-                  className="t-cat group relative flex h-36 overflow-hidden flex-col justify-between p-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:h-52 md:p-8"
-                >
-                  {art && (
-                    <Image
-                      src={art}
-                      alt=""
-                      width={400}
-                      height={400}
-                      className="pointer-events-none absolute bottom-3 right-3 top-3 h-[calc(100%-1.5rem)] w-auto rounded-[18px] transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  )}
-                  <span className="font-wide relative text-2xl md:text-3xl">{c.name}</span>
-                  <span className="relative text-sm text-[color:var(--accent-link)] transition-transform duration-200 group-hover:translate-x-1">Ver colección <span aria-hidden>›</span></span>
-                </Link>
-              </li>
+                <li key={c.slug} className="t-rule-b">
+                  <Link
+                    href={`/tienda?category=${encodeURIComponent(c.slug)}`}
+                    className="t-cat group flex items-center justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:py-7"
+                  >
+                    <span className="font-wide text-4xl transition-[font-style] md:text-7xl group-hover:italic">{c.name}</span>
+                    <span className="flex items-center gap-5 md:gap-8">
+                      <span className="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-mute transition-colors group-hover:text-ink sm:inline">Ver colección</span>
+                      {art && (
+                        <Image
+                          src={art}
+                          alt=""
+                          width={240}
+                          height={240}
+                          className="size-16 rounded-[2px] object-cover transition-transform duration-500 ease-out group-hover:-rotate-3 md:size-24"
+                        />
+                      )}
+                    </span>
+                  </Link>
+                </li>
               );
             })}
           </ul>
@@ -83,20 +96,14 @@ export default async function HomePage() {
       )}
 
       {bestsellers.length >= 3 && (
-        <section className="mx-auto max-w-[1440px] px-4 pt-16 md:px-8 md:pt-28" aria-labelledby="mas-vendidos">
-          <div className="mb-10 flex items-end justify-between gap-4 md:mb-12">
-            <h2 id="mas-vendidos" className="font-wide text-2xl md:text-4xl">Lo más vendido</h2>
-            <Link href="/tienda" className="text-sm font-medium text-[color:var(--accent-link)] underline-offset-4 hover:underline">Ver todo <span aria-hidden>›</span></Link>
-          </div>
+        <section className="mx-auto max-w-[1440px] px-4 pt-24 md:px-8 md:pt-36" aria-labelledby="mas-vendidos">
+          <SectionHead id="mas-vendidos" title="Lo más vendido" href="/tienda" />
           <ProductGrid products={bestsellers.slice(0, 4)} />
         </section>
       )}
 
-      <section className="mx-auto max-w-[1440px] px-4 pt-16 md:px-8 md:pt-28" aria-labelledby="novedades">
-        <div className="mb-10 flex items-end justify-between gap-4 md:mb-12">
-          <h2 id="novedades" className="font-wide text-2xl md:text-4xl">Novedades</h2>
-          <Link href="/tienda" className="text-sm font-medium text-[color:var(--accent-link)] underline-offset-4 hover:underline">Ver todo <span aria-hidden>›</span></Link>
-        </div>
+      <section className="mx-auto max-w-[1440px] px-4 pt-24 md:px-8 md:pt-36" aria-labelledby="novedades">
+        <SectionHead id="novedades" title="Novedades" href="/tienda?sort=new" />
         {latest.length > 0 ? (
           <ProductGrid products={latest} priorityCount={4} />
         ) : (
@@ -105,7 +112,7 @@ export default async function HomePage() {
       </section>
 
       <TrustStrip />
-      <Lookbook />
+      {/* Lookbook oculto por ahora: <Lookbook /> de HomeSections. */}
       <HowToOrder />
     </>
   );

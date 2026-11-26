@@ -16,7 +16,7 @@ export function ProductCard({ product, priority }: { product: Card; priority?: b
     <div className="group relative">
     <Link href={`/producto/${product.slug}`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
       <div className="relative">
-        <div className="t-lift">
+        <div>
           <ProductImage
             src={product.image}
             name={product.name}
@@ -31,9 +31,9 @@ export function ProductCard({ product, priority }: { product: Card; priority?: b
           <span className="t-sale">−{pct}%</span>
         ) : null}
       </div>
-      <div className="mt-3 flex flex-col gap-0.5 pr-2 text-sm">
-        <h3 className="font-medium leading-snug underline-offset-4 group-hover:underline">{product.name}</h3>
-        <Price price={product.price} salePrice={product.salePrice} className="font-medium" />
+      <div className="mt-4 flex flex-col gap-1 pr-2">
+        <h3 className="font-wide text-lg leading-snug decoration-1 underline-offset-4 group-hover:underline md:text-xl">{product.name}</h3>
+        <Price price={product.price} salePrice={product.salePrice} className="text-sm font-medium tracking-wide" />
         <div className="mt-1 flex items-center gap-1.5 text-xs text-mute">
           <span aria-hidden className="flex items-center gap-1">
             {shown.map((d, i) => (
@@ -52,7 +52,7 @@ export function ProductCard({ product, priority }: { product: Card; priority?: b
 
 export function ProductGrid({ products, priorityCount = 0 }: { products: Card[]; priorityCount?: number }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-12 md:gap-x-6 md:gap-y-16 lg:grid-cols-4">
       {products.map((p, i) => (
         <li key={p.id}>
           <ProductCard product={p} priority={i < priorityCount} />

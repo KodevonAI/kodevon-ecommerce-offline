@@ -6,7 +6,7 @@ export function Lookbook() {
     <section aria-labelledby="lookbook" className="mx-auto max-w-[1440px] px-4 pt-20 md:px-8 md:pt-32">
       <div className="grid gap-4 md:grid-cols-12 md:gap-5">
         <div className="reveal md:col-span-7">
-          <div className="t-frame t-lift relative aspect-[5/6]">
+          <div className="t-frame relative aspect-[5/6]">
             <Image
               src="/images/look-ruta-lenta.webp"
               alt="Mujer caminando por un sendero con pantalón cargo verde oliva y camiseta oversize color crema"
@@ -16,20 +16,19 @@ export function Lookbook() {
             />
           </div>
         </div>
-        <div className="flex flex-col justify-between gap-8 md:col-span-5 md:pt-24">
+        <div className="flex flex-col justify-between gap-8 md:col-span-5 md:pt-16">
           <div className="reveal max-w-sm">
-            <p className="text-sm font-medium text-[color:var(--accent-link)] md:text-base">Última tanda</p>
-            <h2 id="lookbook" className="font-wide mt-4 text-3xl leading-[1.05] md:text-4xl">
-              Hecha para caminar sin mirar el teléfono.
+            <h2 id="lookbook" className="font-wide text-4xl leading-[1.02] md:text-6xl">
+              Hecha para caminar <em>sin mirar el teléfono.</em>
             </h2>
-            <p className="mt-4 leading-relaxed text-ink/75">
+            <p className="mt-6 leading-relaxed text-mute">
               Algodón peinado de 220 g, cortes rectos y colores que no cansan. Producimos pocas unidades por modelo y, cuando se acaban, se acaban.
             </p>
-            <Link href="/tienda?sort=new" className="mt-6 inline-block text-sm font-semibold underline underline-offset-4">
-              Ver la tanda
+            <Link href="/tienda?sort=new" className="press-quiet mt-8 inline-flex h-12 items-center rounded-full px-6 text-xs font-semibold uppercase tracking-[0.16em]">
+              Ver la última tanda
             </Link>
           </div>
-          <div className="t-frame t-lift reveal relative aspect-square w-3/5 self-end md:w-2/3">
+          <div className="t-frame reveal relative aspect-[4/5] w-3/5 self-end md:w-2/3">
             <Image
               src="/images/look-hueso.webp"
               alt="Mujer sentada contra un muro terracota con buzo y pantalón ancho color crema"
@@ -52,18 +51,18 @@ const STEPS = [
 
 export function HowToOrder() {
   return (
-    <section id="como-pedir" aria-labelledby="como-pedir-titulo" className="mx-auto scroll-mt-20 max-w-[1440px] px-4 pt-20 md:px-8 md:pt-32">
-      <div className="grid gap-10 md:grid-cols-12 md:gap-5">
+    <section id="como-pedir" aria-labelledby="como-pedir-titulo" className="env how -mb-28 mt-24 scroll-mt-20 md:-mb-40 md:mt-36">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-20 md:grid-cols-12 md:gap-5 md:px-8 md:py-32">
         <div className="md:col-span-4">
-          <h2 id="como-pedir-titulo" className="font-wide text-2xl md:sticky md:top-24 md:text-3xl">Cómo pedir</h2>
+          <h2 id="como-pedir-titulo" className="font-wide text-6xl md:sticky md:top-28 md:text-8xl">Cómo <em>pedir</em></h2>
         </div>
         <ol className="t-rule-strong-t md:col-span-7 md:col-start-6">
           {STEPS.map((s, i) => (
             <li key={s.title} className="reveal grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-5 t-rule-b py-7 md:grid-cols-[5.5rem_minmax(0,1fr)] md:py-9">
               <span aria-hidden className="t-step">{i + 1}</span>
               <div>
-                <h3 className="text-lg font-medium md:text-xl">{s.title}</h3>
-                <p className="mt-2 max-w-md leading-relaxed text-ink/75">{s.body}</p>
+                <h3 className="font-wide text-2xl md:text-3xl">{s.title}</h3>
+                <p className="mt-3 max-w-md leading-relaxed text-[color:var(--env-mute)]">{s.body}</p>
               </div>
             </li>
           ))}

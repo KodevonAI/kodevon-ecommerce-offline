@@ -12,7 +12,7 @@ export function FavoriteButton({ slug, name, className = "" }: { slug: string; n
       onClick={() => toggle(slug)}
       aria-pressed={on}
       aria-label={on ? `Quitar ${name} de favoritos` : `Guardar ${name} en favoritos`}
-      className={`t-heart t-icon-btn bg-paper/80 backdrop-blur focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
+      className={`t-heart t-icon-btn bg-paper/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
     >
       <Heart className="size-[18px]" strokeWidth={1.75} aria-hidden />
     </button>

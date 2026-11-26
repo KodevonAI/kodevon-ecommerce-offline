@@ -9,6 +9,7 @@ import { formatCop } from "@/lib/money";
 import { checkoutSchema } from "@/lib/validators";
 import type { ItemIssue } from "@/server/types";
 import { placeOrder } from "./actions";
+import { PageBand } from "@/components/store/PageBand";
 
 const REASON: Record<ItemIssue["reason"], string> = {
   not_found: "ya no existe",
@@ -79,8 +80,8 @@ export default function CheckoutPage() {
   const field = "t-field h-12 w-full px-3 text-base aria-[invalid=true]:border-sale";
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 pb-16 pt-6 md:px-8 md:pt-10">
-      <h1 className="font-wide text-3xl font-semibold leading-[1.05] md:text-4xl">Tus datos</h1>
+    <div className="mx-auto max-w-[1100px] px-4 md:px-8">
+      <PageBand title="Tus" accent="datos" note="Nombre y celular · Nada más" />
 
       {notices.length > 0 && (
         <div role="status" className="mt-6 border border-ink p-4 text-sm">
@@ -125,7 +126,8 @@ export default function CheckoutPage() {
             )}
 
             <button type="submit" disabled={pending}
-              className="h-13 press rounded-full text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:bg-shade disabled:text-ink/70 disabled:ring-1 disabled:ring-inset disabled:ring-line">
+              className="h-14 flex items-center justify-center gap-3 press rounded-full pl-2 pr-7 text-xs font-semibold uppercase tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:bg-none disabled:bg-shade disabled:text-ink/70 disabled:shadow-none disabled:ring-1 disabled:ring-inset disabled:ring-line">
+              <span aria-hidden className={`seal-mark seal-mark--inverse ${pending ? "seal-stamp" : ""}`}>O</span>
               {pending ? "Enviando pedido…" : "Pedir por WhatsApp"}
             </button>
             <p className="text-sm text-ink/70">Te abrimos WhatsApp con tu pedido listo. Confirmamos disponibilidad y acordamos el envío por ahí.</p>

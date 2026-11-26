@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PageBand } from "@/components/store/PageBand";
 import { ProductImage } from "@/components/store/ProductImage";
 import { useCart } from "@/components/store/CartProvider";
 import { useCartLines } from "@/components/store/useCartLines";
@@ -12,8 +13,8 @@ export default function CartPage() {
   const empty = !loading && lines.length === 0;
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 pb-16 pt-6 md:px-8 md:pt-10">
-      <h1 className="font-wide text-4xl leading-[1.05] md:text-5xl">Carrito</h1>
+    <div className="mx-auto max-w-[1100px] px-4 md:px-8">
+      <PageBand title="Tu" accent="carrito" note="El envío se acuerda por WhatsApp" />
 
       {notices.length > 0 && (
         <div role="status" className="mt-6 t-notice p-4 text-sm">
@@ -47,7 +48,7 @@ export default function CartPage() {
       {empty && !failed && (
         <div className="mt-10 border-t border-line pt-10">
           <p className="text-lg">Tu carrito está vacío.</p>
-          <Link href="/tienda" className="mt-6 inline-flex h-12 items-center press rounded-full px-8 font-medium">
+          <Link href="/tienda" className="mt-6 inline-flex h-12 items-center press rounded-full px-8 text-xs font-semibold uppercase tracking-[0.14em]">
             Ir a la tienda
           </Link>
         </div>
@@ -64,7 +65,7 @@ export default function CartPage() {
                 <div className="flex min-w-0 flex-col justify-between gap-3">
                   <div className="flex justify-between gap-4">
                     <div className="min-w-0">
-                      <Link href={`/producto/${l.slug}`} className="font-medium underline-offset-4 hover:underline">{l.productName}</Link>
+                      <Link href={`/producto/${l.slug}`} className="font-wide text-xl underline-offset-4 hover:underline">{l.productName}</Link>
                       <p className="mt-1 text-sm text-mute">{l.colorName} / {l.size}</p>
                       <p className="mt-1 text-sm tabular-nums">{formatCop(l.price)}</p>
                     </div>
@@ -89,7 +90,7 @@ export default function CartPage() {
               <span className="text-xl font-semibold tabular-nums">{formatCop(total)}</span>
             </div>
             <p className="mt-4 text-sm text-ink/70">El envío se acuerda por WhatsApp.</p>
-            <Link href="/checkout" className="mt-6 flex h-13 w-full items-center justify-center press rounded-full text-base font-medium">
+            <Link href="/checkout" className="mt-6 flex h-13 w-full items-center justify-center press rounded-full text-xs font-semibold uppercase tracking-[0.14em]">
               Continuar
             </Link>
             <Link href="/tienda" className="mt-4 block text-center text-sm underline underline-offset-4">Seguir comprando</Link>

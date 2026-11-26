@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageBand } from "@/components/store/PageBand";
 import { getDb } from "@/db/client";
 import { formatCop } from "@/lib/money";
 import { buildReopenMessage, buildWaUrl } from "@/lib/whatsapp";
@@ -30,9 +31,8 @@ export default async function OrderPage({ params }: Props) {
   const waUrl = buildWaUrl(whatsappNumber, buildReopenMessage(order.code));
 
   return (
-    <div className="mx-auto max-w-[720px] px-4 pb-16 pt-6 md:px-8 md:pt-10">
-      <p className="text-sm text-mute">Pedido</p>
-      <h1 className="font-wide text-4xl leading-[1.05] md:text-5xl">{order.code}</h1>
+    <div className="mx-auto max-w-[720px] px-4 md:px-8">
+      <PageBand title="Pedido" accent={order.code} note="Gracias por escribirnos" />
       <p className="t-chip mt-4 px-3 py-1 text-sm font-medium">{STATUS_LABEL[order.status]}</p>
 
       <ul className="mt-8 border-t border-line">

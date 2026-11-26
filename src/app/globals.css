@@ -9,8 +9,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-heading: var(--font-archivo), var(--font-body), sans-serif;
-  --font-display: var(--font-archivo), var(--font-body), sans-serif;
+  --font-heading: var(--font-body), sans-serif;
+  --font-display: var(--font-bodoni), "Didot", serif;
+  --font-store: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
   /* Tienda (marca OFFLINE) */
   --color-sale: var(--store-sale);
   --color-accent-link: var(--accent-link);
@@ -58,36 +59,55 @@
 }
 
 :root {
-  /* Tienda (estilo Apple): claro por defecto. El oscuro está más abajo y sigue al sistema o a la cookie offline-theme. */
+  /* Tienda OFFLINE: dos tintas, burdeos de sobre y rosa papel. Claro = papel rosa con tinta burdeos. */
   color-scheme: light;
-  --store-paper: #ffffff;
-  --store-ink: #1d1d1f;
-  --store-mute: #6e6e73;
-  --store-line: #d2d2d7;
-  --store-shade: #f5f5f7;
-  --store-sale: #d70015;
-  --accent-btn: #0071e3;
-  --accent-btn-hover: #0077ed;
-  --accent-btn-fg: #ffffff;
-  --accent-link: #0066cc;
-  --ctl-bg: #ffffff;
-  --panel-bg: #f5f5f7;
-  --cat-hover: #ebebef;
-  --dot-edge: rgb(0 0 0 / 0.14);
-  --shadow-2: 0 14px 40px rgb(0 0 0 / 0.1);
-  --header-bg: rgb(255 255 255 / 0.8);
-  --header-edge: rgb(0 0 0 / 0.1);
-  --footer-bg: #f5f5f7;
-  --footer-fg: #1d1d1f;
-  --footer-mute: #6e6e73;
-  --footer-hover: #1d1d1f;
-  --footer-line: #d2d2d7;
-  --ph-bg-0: #f5f5f7; --ph-fg-0: #e6e6ea;
-  --ph-bg-1: #ececef; --ph-fg-1: #dcdce1;
-  --ph-bg-2: #e4e4e8; --ph-fg-2: #d3d3d9;
-  --ph-bg-3: #f0f0f2; --ph-fg-3: #e1e1e6;
-  --ph-bg-4: #e8e8ed; --ph-fg-4: #d6d6dc;
-  --ph-bg-5: #dedee3; --ph-fg-5: #cdcdd4;
+  --wine-950: #23000a;
+  --wine-900: #3a0010;
+  --wine-800: #4a0013;
+  --wine-700: #640a22;
+  --wine-600: #7d1a35;
+  --rose-50: #fdf3f5;
+  --rose-100: #fae6eb;
+  --rose-200: #f4d0d9;
+  --rose-300: #f6c3cf;
+  --rose-400: #eea3b5;
+  --store-paper: var(--rose-50);
+  --store-ink: var(--wine-800);
+  --store-mute: #7a3c4c;
+  --store-line: #e8c3cd;
+  --store-shade: var(--rose-100);
+  --store-sale: #9c1239;
+  --accent-btn: var(--wine-800);
+  --accent-btn-hover: var(--wine-700);
+  --accent-btn-fg: var(--rose-300);
+  --accent-link: var(--wine-700);
+  --ctl-bg: #fffafb;
+  --panel-bg: var(--rose-100);
+  --cat-hover: var(--rose-200);
+  --dot-edge: rgb(74 0 19 / 0.2);
+  --shadow-2: 0 18px 40px -18px rgb(74 0 19 / 0.35);
+  --header-bg: rgb(253 243 245 / 0.86);
+  --header-edge: rgb(74 0 19 / 0.12);
+  --footer-bg: var(--wine-800);
+  --footer-fg: var(--rose-300);
+  --footer-mute: #dca5b3;
+  --footer-hover: #fde4ea;
+  --footer-line: rgb(246 195 207 / 0.18);
+  --env-bg: var(--wine-800);
+  --env-ink: var(--rose-300);
+  --env-mute: #e3a9b8;
+  --seal: var(--wine-700);
+  --seal-hi: #9a2a48;
+  --seal-lo: #3a0010;
+  --seal-fg: var(--rose-300);
+  --tag-bg: var(--wine-800);
+  --tag-fg: var(--rose-300);
+  --ph-bg-0: #fae6eb; --ph-fg-0: #f1cdd6;
+  --ph-bg-1: #f7dfe5; --ph-fg-1: #eec4ce;
+  --ph-bg-2: #f4d6de; --ph-fg-2: #e9bac6;
+  --ph-bg-3: #fbe9ed; --ph-fg-3: #f0cbd4;
+  --ph-bg-4: #f6dbe2; --ph-fg-4: #ebc0cb;
+  --ph-bg-5: #f2d2da; --ph-fg-5: #e6b4c1;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -122,70 +142,84 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-/* Modo oscuro: automático según el sistema; la cookie offline-theme (light|dark) lo fuerza. */
+/* Modo oscuro: el papel se vuelve sobre burdeos y la tinta rosa. Sistema o cookie offline-theme. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --store-paper: #000000;
-    --store-ink: #f5f5f7;
-    --store-mute: #a1a1a6;
-    --store-line: #424245;
-    --store-shade: #1d1d1f;
-    --store-sale: #ff453a;
-    --accent-btn: #0071e3;
-    --accent-btn-hover: #0a84ff;
-    --accent-btn-fg: #ffffff;
-    --accent-link: #2997ff;
-    --ctl-bg: #1d1d1f;
-    --panel-bg: #1d1d1f;
-    --cat-hover: #2a2a2d;
-    --dot-edge: rgb(255 255 255 / 0.25);
-    --shadow-2: 0 14px 40px rgb(0 0 0 / 0.5);
-    --header-bg: rgb(0 0 0 / 0.72);
-    --header-edge: rgb(255 255 255 / 0.12);
-    --footer-bg: #0a0a0a;
-    --footer-fg: #f5f5f7;
-    --footer-mute: #a1a1a6;
-    --footer-hover: #f5f5f7;
-    --footer-line: #2d2d30;
-    --ph-bg-0: #1d1d1f; --ph-fg-0: #2a2a2d;
-    --ph-bg-1: #232326; --ph-fg-1: #303034;
-    --ph-bg-2: #29292c; --ph-fg-2: #36363a;
-    --ph-bg-3: #202023; --ph-fg-3: #2d2d30;
-    --ph-bg-4: #262629; --ph-fg-4: #333337;
-    --ph-bg-5: #2d2d30; --ph-fg-5: #3a3a3e;
+    --store-paper: #2a000c;
+    --store-ink: var(--rose-300);
+    --store-mute: #d49aa9;
+    --store-line: #5a1529;
+    --store-shade: #380512;
+    --store-sale: #ffb3c5;
+    --accent-btn: var(--rose-300);
+    --accent-btn-hover: #f9d3dc;
+    --accent-btn-fg: var(--wine-800);
+    --accent-link: #f8b5c6;
+    --ctl-bg: #33040f;
+    --panel-bg: #380512;
+    --cat-hover: #45091a;
+    --dot-edge: rgb(246 195 207 / 0.3);
+    --shadow-2: 0 18px 40px -18px rgb(0 0 0 / 0.6);
+    --header-bg: rgb(42 0 12 / 0.84);
+    --header-edge: rgb(246 195 207 / 0.12);
+    --footer-bg: var(--wine-800);
+    --footer-fg: var(--rose-300);
+    --footer-mute: #c98d9d;
+    --footer-hover: #fde4ea;
+    --footer-line: rgb(246 195 207 / 0.14);
+    --env-bg: var(--wine-800);
+    --seal: var(--rose-300);
+    --seal-hi: #fde4ea;
+    --seal-lo: #d9899d;
+    --seal-fg: var(--wine-800);
+    --tag-bg: var(--rose-300);
+    --tag-fg: var(--wine-800);
+    --ph-bg-0: #380512; --ph-fg-0: #4a0c1e;
+    --ph-bg-1: #3d0715; --ph-fg-1: #511023;
+    --ph-bg-2: #330410; --ph-fg-2: #460a1b;
+    --ph-bg-3: #410919; --ph-fg-3: #561327;
+    --ph-bg-4: #36050f; --ph-fg-4: #4b0d1f;
+    --ph-bg-5: #44091a; --ph-fg-5: #5a1529;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --store-paper: #000000;
-  --store-ink: #f5f5f7;
-  --store-mute: #a1a1a6;
-  --store-line: #424245;
-  --store-shade: #1d1d1f;
-  --store-sale: #ff453a;
-  --accent-btn: #0071e3;
-  --accent-btn-hover: #0a84ff;
-  --accent-btn-fg: #ffffff;
-  --accent-link: #2997ff;
-  --ctl-bg: #1d1d1f;
-  --panel-bg: #1d1d1f;
-  --cat-hover: #2a2a2d;
-  --dot-edge: rgb(255 255 255 / 0.25);
-  --shadow-2: 0 14px 40px rgb(0 0 0 / 0.5);
-  --header-bg: rgb(0 0 0 / 0.72);
-  --header-edge: rgb(255 255 255 / 0.12);
-  --footer-bg: #0a0a0a;
-  --footer-fg: #f5f5f7;
-  --footer-mute: #a1a1a6;
-  --footer-hover: #f5f5f7;
-  --footer-line: #2d2d30;
-  --ph-bg-0: #1d1d1f; --ph-fg-0: #2a2a2d;
-  --ph-bg-1: #232326; --ph-fg-1: #303034;
-  --ph-bg-2: #29292c; --ph-fg-2: #36363a;
-  --ph-bg-3: #202023; --ph-fg-3: #2d2d30;
-  --ph-bg-4: #262629; --ph-fg-4: #333337;
-  --ph-bg-5: #2d2d30; --ph-fg-5: #3a3a3e;
+  --store-paper: #2a000c;
+  --store-ink: var(--rose-300);
+  --store-mute: #d49aa9;
+  --store-line: #5a1529;
+  --store-shade: #380512;
+  --store-sale: #ffb3c5;
+  --accent-btn: var(--rose-300);
+  --accent-btn-hover: #f9d3dc;
+  --accent-btn-fg: var(--wine-800);
+  --accent-link: #f8b5c6;
+  --ctl-bg: #33040f;
+  --panel-bg: #380512;
+  --cat-hover: #45091a;
+  --dot-edge: rgb(246 195 207 / 0.3);
+  --shadow-2: 0 18px 40px -18px rgb(0 0 0 / 0.6);
+  --header-bg: rgb(42 0 12 / 0.84);
+  --header-edge: rgb(246 195 207 / 0.12);
+  --footer-bg: var(--wine-800);
+  --footer-fg: var(--rose-300);
+  --footer-mute: #c98d9d;
+  --footer-hover: #fde4ea;
+  --footer-line: rgb(246 195 207 / 0.14);
+  --env-bg: var(--wine-800);
+  --seal: var(--rose-300);
+  --seal-hi: #fde4ea;
+  --seal-lo: #d9899d;
+  --seal-fg: var(--wine-800);
+  --tag-bg: var(--rose-300);
+  --tag-fg: var(--wine-800);
+  --ph-bg-0: #380512; --ph-fg-0: #4a0c1e;
+  --ph-bg-1: #3d0715; --ph-fg-1: #511023;
+  --ph-bg-2: #330410; --ph-fg-2: #460a1b;
+  --ph-bg-3: #410919; --ph-fg-3: #561327;
+  --ph-bg-4: #36050f; --ph-fg-4: #4b0d1f;
+  --ph-bg-5: #44091a; --ph-fg-5: #5a1529;
 }
 
 .dark {
@@ -238,111 +272,206 @@
   }
 }
 
-/* ============ Componentes de tienda (leen los tokens claro/oscuro) ============ */
+/* ============ Tienda OFFLINE: "carta sellada" (leen los tokens claro/oscuro) ============ */
+@layer base {
+  .store {
+    font-family: var(--font-store);
+    caret-color: var(--store-ink);
+    scrollbar-color: var(--store-line) var(--store-paper);
+  }
+  .store ::selection { background: var(--wine-800); color: var(--rose-300); }
+  .store .env ::selection { background: var(--rose-300); color: var(--wine-800); }
+  .store :focus-visible { outline-color: var(--store-ink); }
+}
+
 @layer components {
+  /* Titulares: Didone de pluma, la voz de revista de moda. */
   .font-wide {
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.022em;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-optical-sizing: auto;
+    letter-spacing: -0.012em;
+    line-height: 1.02;
     text-wrap: balance;
   }
+  .font-wide em, .italic-display { font-style: italic; font-weight: 400; }
   .wordmark {
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.95;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+  }
+  /* Leyenda en versalitas, como "WOMEN'S CLOTHING BRAND" del logo. */
+  .caps {
+    font-family: var(--font-store);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
 
-  /* Botón principal: píldora azul. */
+  /* Logo script: máscara del trazo original, se pinta con el color del texto. */
+  .logo {
+    display: block;
+    aspect-ratio: 929 / 391;
+    background-color: currentColor;
+    -webkit-mask: url("/brand/offline-logo.png") center / contain no-repeat;
+    mask: url("/brand/offline-logo.png") center / contain no-repeat;
+  }
+
+  /* Botón principal: lacre. Cera con brillo arriba y sombra que se aplasta al presionar. */
   .press {
-    background-color: var(--accent-btn);
-    color: var(--accent-btn-fg);
-    transition: transform 150ms cubic-bezier(0.2, 0.7, 0.1, 1), background-color 200ms;
+    position: relative;
+    color: var(--seal-fg);
+    background:
+      radial-gradient(120% 140% at 30% 0%, color-mix(in srgb, var(--seal-hi) 70%, transparent) 0%, transparent 55%),
+      var(--seal);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--seal-hi) 60%, transparent),
+      inset 0 -2px 0 color-mix(in srgb, var(--seal-lo) 70%, transparent),
+      0 6px 14px -6px color-mix(in srgb, var(--seal-lo) 80%, transparent);
+    letter-spacing: 0.06em;
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 200ms;
   }
-  .press:hover:not(:disabled) { background-color: var(--accent-btn-hover); }
-  .press:active:not(:disabled) { transform: scale(0.98); }
-  /* Botón secundario. */
-  .press-quiet {
-    background-color: var(--store-paper);
-    color: var(--store-ink);
-    border: 1px solid var(--store-line);
-    transition: transform 150ms cubic-bezier(0.2, 0.7, 0.1, 1), background-color 200ms;
+  .press:hover:not(:disabled) { filter: brightness(1.08); }
+  .press:active:not(:disabled) {
+    transform: scale(0.965);
+    box-shadow:
+      inset 0 2px 4px color-mix(in srgb, var(--seal-lo) 70%, transparent),
+      0 1px 2px -1px color-mix(in srgb, var(--seal-lo) 80%, transparent);
   }
-  .press-quiet:hover { background-color: var(--store-shade); }
-  .press-quiet:active { transform: scale(0.98); }
+  .press:disabled { opacity: 0.55; }
 
-  /* Imágenes, cajas y avisos. */
-  .t-frame { border-radius: 22px; overflow: hidden; }
-  .t-lift { border-radius: 22px; transition: box-shadow 200ms; }
-  @media (prefers-reduced-motion: no-preference) {
-    .group:hover .t-lift { box-shadow: var(--shadow-2); }
+  /* Botón secundario: línea de tinta. */
+  .press-quiet {
+    background-color: transparent;
+    color: var(--store-ink);
+    border: 1px solid var(--store-ink);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms, color 200ms;
   }
-  .t-panel { background: var(--panel-bg); border-radius: 20px; }
-  .t-notice { background: var(--store-shade); border-radius: 14px; }
+  .press-quiet:hover { background-color: var(--store-ink); color: var(--store-paper); }
+  .press-quiet:active { transform: scale(0.97); }
+
+  /* Medallón de lacre con la inicial. */
+  .seal-mark {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    color: var(--seal-fg);
+    background:
+      radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--seal-hi) 85%, transparent) 0%, transparent 52%),
+      var(--seal);
+    box-shadow:
+      inset 0 0 0 3px color-mix(in srgb, var(--seal-lo) 45%, transparent),
+      inset 0 0 0 4px color-mix(in srgb, var(--seal-hi) 40%, transparent),
+      0 4px 10px -4px color-mix(in srgb, var(--seal-lo) 90%, transparent);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  /* Dentro de un botón de lacre: medallón en la tinta contraria. */
+  .seal-mark--inverse {
+    background: var(--seal-fg);
+    color: var(--seal);
+    box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--seal) 28%, transparent);
+  }
+
+  /* Imágenes: papel, sin tarjetas ni sombras. */
+  .t-frame { border-radius: 2px; overflow: hidden; }
+  .t-lift { border-radius: 2px; }
+  .t-panel { background: var(--panel-bg); border-radius: 2px; }
+  .t-notice { background: var(--store-shade); border-radius: 2px; }
   .t-chip { display: inline-flex; align-items: center; background: var(--store-shade); border-radius: 9999px; }
   .t-dot { border: 1px solid var(--dot-edge); }
 
-  /* Insignias de producto. */
-  .t-sale, .t-soldout {
+  /* Etiqueta colgante: punta, perforación y cordel. */
+  .t-sale, .t-soldout, .hang-tag {
     position: absolute;
     z-index: 1;
     left: 0.75rem;
     top: 0.75rem;
-    border-radius: 9999px;
-    padding: 0.125rem 0.625rem;
-    font-size: 0.75rem;
-    line-height: 1.5;
+    padding: 0.2rem 0.6rem 0.2rem 1.15rem;
+    font-size: 0.6875rem;
     font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
     font-variant-numeric: tabular-nums;
+    clip-path: polygon(0.55rem 0, 100% 0, 100% 100%, 0.55rem 100%, 0 50%);
   }
-  .t-sale { background: var(--store-ink); color: var(--store-paper); }
-  .t-soldout { background: var(--store-paper); color: var(--store-ink); border: 1px solid var(--store-line); }
-  .t-sale--inline { position: static; }
-  .t-count { background: var(--store-ink); color: var(--store-paper); }
+  .t-sale, .hang-tag {
+    color: var(--tag-fg);
+    background:
+      radial-gradient(circle at 0.62rem 50%, var(--store-paper) 0.15rem, transparent 0.17rem),
+      var(--tag-bg);
+  }
+  .t-soldout {
+    color: var(--store-ink);
+    background:
+      radial-gradient(circle at 0.62rem 50%, var(--store-ink) 0.15rem, transparent 0.17rem),
+      var(--store-paper);
+  }
+  .t-sale--inline, .hang-tag--inline { position: relative; left: auto; top: auto; display: inline-block; }
+  .t-count { background: var(--seal); color: var(--seal-fg); }
 
   /* Cabecera, navegación y pie. */
   .t-header {
     background: var(--header-bg);
     border-bottom: 1px solid var(--header-edge);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
   .t-nav {
-    border-radius: 9999px;
     padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--store-mute);
-    transition: color 150ms;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+    transition: color 150ms, text-decoration-color 200ms;
   }
-  .t-nav:hover, .t-nav[aria-current="page"] { color: var(--store-ink); }
-  .t-nav[aria-current="page"] { font-weight: 500; }
+  .t-nav--strong { padding-inline: 0; color: var(--store-ink); }
+  .t-nav:hover, .t-nav[aria-current="page"] { color: var(--store-ink); text-decoration-color: currentColor; }
   .t-icon-btn {
     display: inline-grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border-radius: 9999px;
     color: var(--store-ink);
     transition: background-color 150ms;
   }
   .t-icon-btn:hover { background: var(--store-shade); }
-  .t-footer { background: var(--footer-bg); color: var(--footer-fg); border-top: 1px solid var(--footer-line); }
+  .t-footer { background: var(--footer-bg); color: var(--footer-fg); }
 
-  /* Separadores. */
+  /* Reglas finas de una tinta. */
   .t-rule-t { border-top: 1px solid var(--store-line); }
   .t-rule-b { border-bottom: 1px solid var(--store-line); }
   .t-rule-y { border-top: 1px solid var(--store-line); border-bottom: 1px solid var(--store-line); }
-  .t-rule-strong-t { border-top: 1px solid var(--store-line); }
-  .t-rule-strong-b { border-bottom: 1px solid var(--store-line); }
+  .t-rule-strong-t { border-top: 1px solid var(--store-ink); }
+  .t-rule-strong-b { border-bottom: 1px solid var(--store-ink); }
 
   /* Controles. */
   .t-field {
     border: 1px solid var(--store-line);
-    border-radius: 12px;
+    border-radius: 2px;
     background: var(--ctl-bg);
     color: var(--store-ink);
     transition: border-color 150ms, box-shadow 150ms;
   }
-  .t-field:focus { outline: none; border-color: var(--accent-link); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-link) 25%, transparent); }
+  .t-field::placeholder { color: color-mix(in srgb, var(--store-mute) 80%, transparent); }
+  .t-field:focus { outline: none; border-color: var(--store-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--store-ink) 14%, transparent); }
   .t-pill {
     border: 1px solid var(--store-line);
     background: var(--ctl-bg);
@@ -352,33 +481,59 @@
   .peer:checked + .t-pill { background: var(--store-ink); border-color: var(--store-ink); color: var(--store-paper); }
   .t-size {
     border: 1px solid var(--store-line);
-    border-radius: 12px;
+    border-radius: 2px;
     background: var(--ctl-bg);
-    transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 150ms, border-color 150ms, color 150ms;
   }
   .t-size:hover:not(:disabled) { border-color: var(--store-ink); }
-  .t-size[aria-pressed="true"] { border-color: var(--store-ink); box-shadow: 0 0 0 1px var(--store-ink); font-weight: 600; }
+  .t-size[aria-pressed="true"] { background: var(--store-ink); border-color: var(--store-ink); color: var(--store-paper); font-weight: 600; }
   .t-size:disabled { color: var(--store-mute); opacity: 0.55; text-decoration: line-through; background: var(--store-shade); }
-  .t-qty { border: 1px solid var(--store-line); border-radius: 12px; background: var(--ctl-bg); }
+  .t-qty { border: 1px solid var(--store-line); border-radius: 2px; background: var(--ctl-bg); }
   .t-swatch { box-shadow: 0 0 0 1px var(--store-line); transition: box-shadow 150ms; }
   .t-swatch:hover { box-shadow: 0 0 0 1px var(--store-ink); }
-  .t-swatch[aria-current="true"] { box-shadow: 0 0 0 2px var(--store-paper), 0 0 0 4px var(--store-ink); }
-  .t-thumb[aria-current="true"] { box-shadow: 0 0 0 2px var(--store-paper), 0 0 0 4px var(--store-ink); }
+  .t-swatch[aria-current="true"] { box-shadow: 0 0 0 2px var(--store-paper), 0 0 0 3px var(--store-ink); }
+  .t-thumb[aria-current="true"] { box-shadow: 0 0 0 2px var(--store-paper), 0 0 0 3px var(--store-ink); }
   .t-bar { background: var(--store-paper); border-top: 1px solid var(--store-line); }
 
-  /* Pasos numerados y categorías del home. */
+  /* Pasos de "Cómo pedir": numerales de pluma. */
   .t-step {
-    font-weight: 600;
-    font-size: 2.25rem;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--store-line);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 0.9;
+    color: var(--store-ink);
+    opacity: 0.4;
   }
-  @media (min-width: 768px) { .t-step { font-size: 3rem; } }
-  .t-cat { background: var(--store-shade); border-radius: 24px; transition: background-color 200ms; }
-  .t-cat:hover { background: var(--cat-hover); }
+  @media (min-width: 768px) { .t-step { font-size: 4rem; } }
+  .t-cat { transition: color 200ms; }
   .t-404 { color: var(--store-line); }
-  .t-heart[aria-pressed="true"] svg { fill: var(--store-sale); color: var(--store-sale); }
+  .t-heart[aria-pressed="true"] svg { fill: currentColor; color: var(--store-sale); }
+
+  /* Sobre: campo burdeos con solapa en V que cae sobre el papel. */
+  .env {
+    background: var(--env-bg);
+    color: var(--env-ink);
+    /* Sobre el burdeos el lacre es rosa, en ambos modos. */
+    --seal: var(--rose-300);
+    --seal-hi: #fde4ea;
+    --seal-lo: #c97489;
+    --seal-fg: var(--wine-800);
+  }
+  .env-flap { position: relative; }
+  .env-flap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: clamp(1.75rem, 5vw, 4.5rem);
+    background: var(--env-bg);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    pointer-events: none;
+  }
+  .env .caps { color: var(--env-mute); }
 }
 
 /* Sol/luna del header: muestra el icono según el modo efectivo, sin JS (sin parpadeo). */
@@ -390,8 +545,24 @@
 :root[data-theme="dark"] .theme-sun { display: block; }
 :root[data-theme="dark"] .theme-moon { display: none; }
 
-/* Entrada por scroll: CSS puro, solo donde hay animation-timeline; si no, el contenido se ve normal. */
 @media (prefers-reduced-motion: no-preference) {
+  /* La carta sale del sobre: la foto del hero se desliza hacia arriba al cargar. */
+  .letter-in {
+    animation: letter-in 1100ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+  }
+  @keyframes letter-in {
+    from { clip-path: inset(18% 0 0 0); transform: translateY(8%); }
+    to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+  }
+  /* Lacre: al agregar al carrito el sello se presiona una vez. */
+  .seal-stamp { animation: seal-stamp 520ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes seal-stamp {
+    0% { transform: scale(1); }
+    35% { transform: scale(0.9) rotate(-4deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  /* Entrada por scroll: CSS puro, solo donde hay animation-timeline; si no, el contenido se ve normal. */
   @supports (animation-timeline: view()) {
     .reveal {
       animation: reveal linear both;
@@ -399,8 +570,103 @@
       animation-range: entry 0% entry 35%;
     }
     @keyframes reveal {
-      from { opacity: 0; transform: translateY(24px); }
+      from { opacity: 0.2; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
   }
 }
+
+/* ============ Hero: el logo se escribe solo ============ */
+@property --write {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 112%;
+}
+.hero-logo {
+  --write: 112%;
+  -webkit-mask:
+    url("/brand/offline-logo.png") center / contain no-repeat,
+    linear-gradient(100deg, #000 calc(var(--write) - 9%), transparent var(--write)) 0 0 / 100% 100% no-repeat;
+  -webkit-mask-composite: source-in;
+  mask:
+    url("/brand/offline-logo.png") center / contain no-repeat,
+    linear-gradient(100deg, #000 calc(var(--write) - 9%), transparent var(--write)) 0 0 / 100% 100% no-repeat;
+  mask-composite: intersect;
+}
+.hero-side {
+  position: absolute;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--env-ink);
+}
+.hero-side--l { left: 1rem; top: 1.5rem; }
+.hero-side--r { right: 1rem; bottom: 1.5rem; text-align: right; }
+@media (min-width: 768px) {
+  .hero-side { font-size: 0.8125rem; }
+  .hero-side--l { left: 2rem; top: 2.5rem; }
+  .hero-side--r { right: 2rem; bottom: 2.5rem; }
+}
+/* El header es parte del sobre en todo el sitio. */
+.store .t-header {
+  --store-ink: var(--rose-300);
+  --store-mute: #e3a9b8;
+  --store-shade: rgb(246 195 207 / 0.1);
+  --store-line: rgb(246 195 207 / 0.25);
+  --seal: var(--rose-300);
+  --seal-fg: var(--wine-800);
+  background: var(--wine-800);
+  border-bottom-color: rgb(246 195 207 / 0.14);
+  color: var(--rose-300);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-logo { animation: write-in 2600ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both; }
+  @keyframes write-in {
+    from { --write: -6%; filter: blur(3px); }
+    70% { filter: blur(0); }
+    to { --write: 112%; filter: blur(0); }
+  }
+  .hero-side, .hero-foot { animation: hero-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .hero-side--l { animation-delay: 1500ms; }
+  .hero-side--r { animation-delay: 2300ms; }
+  .hero-foot { animation-delay: 2500ms; }
+  @keyframes hero-rise {
+    from { opacity: 0; translate: 0 14px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  /* Al bajar, el logo crece y se va: la tienda aparece detrás. */
+  @supports (animation-timeline: view()) {
+    .hero-stage {
+      animation: hero-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+    }
+    @keyframes hero-exit {
+      to { transform: scale(1.18); opacity: 0.15; }
+    }
+  }
+  .ribbon-track { animation: ribbon 38s linear infinite; }
+  .ribbon:hover .ribbon-track { animation-play-state: paused; }
+  @keyframes ribbon { to { transform: translateX(-50%); } }
+}
+
+/* Títulos que se escriben solos, como el logo. */
+.write-in {
+  --write: 112%;
+  -webkit-mask: linear-gradient(100deg, #000 calc(var(--write) - 9%), transparent var(--write)) 0 0 / 100% 100% no-repeat;
+  mask: linear-gradient(100deg, #000 calc(var(--write) - 9%), transparent var(--write)) 0 0 / 100% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .write-in { animation: write-in 1400ms cubic-bezier(0.65, 0, 0.35, 1) 120ms both; }
+}
+/* En el sobre las reglas y numerales son rosa. */
+.env .t-rule-strong-t { border-top-color: rgb(246 195 207 / 0.45); }
+.env .t-rule-b { border-bottom-color: rgb(246 195 207 / 0.18); }
+.env .t-step { color: var(--rose-300); opacity: 0.55; }
+
+/* Tarjetas de producto dentro del sobre: texto rosa, tinta clara. */
+.env .t-dot { border-color: rgb(246 195 207 / 0.35); }
+.look-band { --store-ink: var(--rose-300); --store-mute: #e3a9b8; --store-paper: var(--wine-800); --store-sale: #ffb3c5; --tag-bg: var(--rose-300); --tag-fg: var(--wine-800); }

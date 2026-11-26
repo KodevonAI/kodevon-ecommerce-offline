@@ -48,10 +48,10 @@ export function HeaderSearch() {
               autoComplete="off"
               spellCheck={false}
               maxLength={80}
-              placeholder="Buscar camisetas, buzos, pantalones…"
+              placeholder="Buscar prendas…"
               className="h-10 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-mute"
             />
-            <button type="submit" className="press h-9 shrink-0 rounded-full px-5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <button type="submit" className="press caps h-10 shrink-0 rounded-full px-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
               Buscar
             </button>
           </form>

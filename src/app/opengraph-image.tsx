@@ -1,15 +1,15 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "OFFLINE, ropa para desconectarse";
+export const alt = "Offline, marca de ropa para mujer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 90, background: "#f5f5f7", color: "#1d1d1f" }}>
-        <div style={{ display: "flex", fontSize: 220, fontWeight: 800, letterSpacing: -10, lineHeight: 1 }}>OFFLINE</div>
-        <div style={{ display: "flex", marginTop: 30, fontSize: 46, color: "#6e6e73" }}>Ropa para los ratos sin pantalla</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 90, background: "#4a0013", color: "#f6c3cf" }}>
+        <div style={{ display: "flex", fontSize: 200, fontStyle: "italic", fontFamily: "serif", letterSpacing: -4, lineHeight: 1 }}>Offline</div>
+        <div style={{ display: "flex", marginTop: 30, color: "#e3a9b8", textTransform: "uppercase", letterSpacing: 6, fontSize: 32 }}>Ropa para mujer · Pide por WhatsApp</div>
       </div>
     ),
     size,
