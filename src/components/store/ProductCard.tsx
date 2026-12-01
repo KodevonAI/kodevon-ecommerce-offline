@@ -50,11 +50,12 @@ export function ProductCard({ product, priority }: { product: Card; priority?: b
   );
 }
 
+/** `priorityCount`: fotos visibles al cargar; se precargan y no se animan con el scroll. */
 export function ProductGrid({ products, priorityCount = 0 }: { products: Card[]; priorityCount?: number }) {
   return (
     <ul className="grid grid-cols-2 gap-x-3 gap-y-12 md:gap-x-6 md:gap-y-16 lg:grid-cols-4">
       {products.map((p, i) => (
-        <li key={p.id}>
+        <li key={p.id} className={i < priorityCount ? undefined : "card-in"}>
           <ProductCard product={p} priority={i < priorityCount} />
         </li>
       ))}

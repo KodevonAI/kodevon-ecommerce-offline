@@ -6,6 +6,7 @@ import { ProductImage } from "./ProductImage";
 
 export function Gallery({ images, name }: { images: string[]; name: string }) {
   const [active, setActive] = useState(0);
+  const [changed, setChanged] = useState(false); // la primera foto (LCP) no se anima
   const zoom = useRef<HTMLDialogElement>(null);
   const main = images[active] ?? null;
   return (
@@ -18,7 +19,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
             aria-label={`Ampliar foto de ${name}`}
             className="block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
-            <ProductImage src={main} name={name} priority sizes="(min-width: 768px) 55vw, 100vw" />
+            <ProductImage key={main} src={main} name={name} priority sizes="(min-width: 768px) 55vw, 100vw" className={changed ? "photo-in" : ""} />
           </button>
         ) : (
           <ProductImage src={main} name={name} priority sizes="(min-width: 768px) 55vw, 100vw" />
@@ -30,7 +31,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
             <li key={src} className="w-16 shrink-0 md:w-full">
               <button
                 type="button"
-                onClick={() => setActive(i)}
+                onClick={() => { setActive(i); setChanged(true); }}
                 aria-label={`Ver foto ${i + 1}`}
                 aria-current={i === active}
                 className={`t-thumb block w-full transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${i === active ? "opacity-100" : "opacity-70 hover:opacity-100"}`}
@@ -44,6 +45,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
       {main && (
         <dialog
           ref={zoom}
+          data-lenis-prevent
           aria-label={`Foto ampliada de ${name}`}
           onClick={(e) => { if (e.target === e.currentTarget) zoom.current?.close(); }}
           className="t-frame t-panel m-auto max-h-[92dvh] w-[min(92vw,900px)] bg-paper p-0 backdrop:bg-black/60 backdrop:backdrop-blur-sm [overscroll-behavior:contain]"

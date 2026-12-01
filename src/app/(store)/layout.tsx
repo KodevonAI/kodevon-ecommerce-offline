@@ -4,6 +4,7 @@ import { FavoritesProvider } from "@/components/store/FavoritesProvider";
 import { Footer } from "@/components/store/Footer";
 import { Header } from "@/components/store/Header";
 import { Ribbon } from "@/components/store/Ribbon";
+import { SmoothScroll } from "@/components/store/SmoothScroll";
 import { WhatsAppFab } from "@/components/store/WhatsAppFab";
 import { storeSettings } from "@/server/cached";
 
@@ -15,6 +16,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   return (
     <CartProvider>
       <FavoritesProvider>
+      <SmoothScroll />
       <div className="store flex min-h-dvh flex-col bg-paper text-ink">
         <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:border focus:border-ink focus:bg-paper focus:px-4 focus:py-2 focus:text-ink">
           Saltar al contenido

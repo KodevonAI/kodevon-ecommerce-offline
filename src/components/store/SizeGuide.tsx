@@ -23,6 +23,7 @@ export function SizeGuide({ productName, colorName, whatsappNumber }: { productN
       </button>
       <dialog
         ref={dialog}
+        data-lenis-prevent
         aria-labelledby="guia-tallas-titulo"
         onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}
         className="t-panel m-auto max-h-[90dvh] w-[min(92vw,520px)] overflow-y-auto bg-paper p-6 text-ink shadow-[0_24px_80px_rgb(0_0_0/0.35)] backdrop:bg-black/50 backdrop:backdrop-blur-sm [overscroll-behavior:contain] md:p-8"

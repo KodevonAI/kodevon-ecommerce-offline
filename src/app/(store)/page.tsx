@@ -16,7 +16,7 @@ const CATEGORY_ART: Record<string, string> = {
 function SectionHead({ id, title, href }: { id: string; title: string; href: string }) {
   return (
     <div className="mb-10 flex items-end justify-between gap-4 md:mb-14">
-      <h2 id={id} className="font-wide text-4xl md:text-6xl">{title}</h2>
+      <h2 id={id} className="write-on-view font-wide text-4xl md:text-6xl">{title}</h2>
       <Link href={href} className="t-nav t-nav--strong shrink-0">Ver todo</Link>
     </div>
   );
@@ -69,7 +69,7 @@ export default async function HomePage() {
             {filters.categories.map((c) => {
               const art = Object.hasOwn(CATEGORY_ART, c.slug) ? CATEGORY_ART[c.slug] : undefined;
               return (
-                <li key={c.slug} className="t-rule-b">
+                <li key={c.slug} className="cat-in t-rule-b">
                   <Link
                     href={`/tienda?category=${encodeURIComponent(c.slug)}`}
                     className="t-cat group flex items-center justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:py-7"
@@ -105,7 +105,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-[1440px] px-4 pt-24 md:px-8 md:pt-36" aria-labelledby="novedades">
         <SectionHead id="novedades" title="Novedades" href="/tienda?sort=new" />
         {latest.length > 0 ? (
-          <ProductGrid products={latest} priorityCount={4} />
+          <ProductGrid products={latest} />
         ) : (
           <p className="py-16 text-mute">Pronto subimos la primera tanda.</p>
         )}

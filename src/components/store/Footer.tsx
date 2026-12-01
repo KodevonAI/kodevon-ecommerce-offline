@@ -11,7 +11,7 @@ export function Footer({ storeName, whatsappNumber }: { storeName: string; whats
       <div className="mx-auto max-w-[1440px] px-4 pt-16 md:px-8 md:pt-24">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <span aria-hidden className="logo w-[min(100%,18rem)] text-[color:var(--footer-fg)]" />
+            <span aria-hidden className="footer-sign logo w-[min(100%,18rem)] text-[color:var(--footer-fg)]" />
             <p className="mt-8 max-w-sm text-base leading-relaxed text-[color:var(--footer-mute)]">
               Pides por la web, confirmamos por WhatsApp y acordamos el envío contigo. Sin cuentas ni contraseñas.
             </p>

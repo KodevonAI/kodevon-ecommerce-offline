@@ -54,7 +54,7 @@ export function HowToOrder() {
     <section id="como-pedir" aria-labelledby="como-pedir-titulo" className="env how -mb-28 mt-24 scroll-mt-20 md:-mb-40 md:mt-36">
       <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-20 md:grid-cols-12 md:gap-5 md:px-8 md:py-32">
         <div className="md:col-span-4">
-          <h2 id="como-pedir-titulo" className="font-wide text-6xl md:sticky md:top-28 md:text-8xl">Cómo <em>pedir</em></h2>
+          <h2 id="como-pedir-titulo" className="write-on-view font-wide text-6xl md:sticky md:top-28 md:text-8xl">Cómo <em>pedir</em></h2>
         </div>
         <ol className="t-rule-strong-t md:col-span-7 md:col-start-6">
           {STEPS.map((s, i) => (

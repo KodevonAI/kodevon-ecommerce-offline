@@ -72,7 +72,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
       {look.length > 0 && (
         <section aria-labelledby="completa-el-look" className="env look-band -mb-28 mt-24 mx-[calc(50%-50vw)] md:-mb-40 md:mt-36">
           <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-8 md:py-24">
-            <h2 id="completa-el-look" className="font-wide mb-10 text-5xl md:mb-14 md:text-7xl">Completa <em>el look</em></h2>
+            <h2 id="completa-el-look" className="write-on-view font-wide mb-10 text-5xl md:mb-14 md:text-7xl">Completa <em>el look</em></h2>
             <ProductGrid products={look} />
           </div>
         </section>
