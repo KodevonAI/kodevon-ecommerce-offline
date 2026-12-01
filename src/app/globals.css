@@ -670,3 +670,131 @@
 /* Tarjetas de producto dentro del sobre: texto rosa, tinta clara. */
 .env .t-dot { border-color: rgb(246 195 207 / 0.35); }
 .look-band { --store-ink: var(--rose-300); --store-mute: #e3a9b8; --store-paper: var(--wine-800); --store-sale: #ffb3c5; --tag-bg: var(--rose-300); --tag-fg: var(--wine-800); }
+
+/* ============ Movimiento: pluma, sobre y lacre ============
+   Sin JS. Donde no hay scroll-timeline, o con movimiento reducido, todo se ve en su estado final. */
+.press:hover .seal-mark, .press:focus-visible .seal-mark { rotate: -14deg; }
+.t-size:active:not(:disabled), .t-pill:active, .t-swatch:active, .t-thumb:active, .t-icon-btn:active { scale: 0.94; }
+
+/* Navegación: la línea se traza de izquierda a derecha y se va por la derecha. */
+.store .t-nav {
+  text-decoration-line: none;
+  background: linear-gradient(currentColor, currentColor) right calc(100% - 1px) / 0 1px no-repeat content-box;
+  padding-bottom: 0.4rem;
+}
+.store .t-nav:hover, .store .t-nav[aria-current="page"] { background-size: 100% 1px; background-position: left calc(100% - 1px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .seal-mark { transition: rotate 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .t-size, .t-pill, .t-swatch, .t-thumb, .t-icon-btn {
+    transition: scale 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms, opacity 150ms;
+  }
+  .store .t-nav { transition: color 150ms, background-size 360ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* La etiqueta cuelga del cordel: se mece una vez al pasar sobre la prenda. */
+  @media (hover: hover) {
+    .group:hover .t-sale, .group:hover .t-soldout { transform-origin: 0.62rem 50%; animation: tag-swing 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .t-cat > :first-child { transition: translate 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .t-cat:hover > :first-child { translate: 0.75rem 0; }
+  }
+  @keyframes tag-swing {
+    20% { rotate: 9deg; }
+    50% { rotate: -5deg; }
+    75% { rotate: 2deg; }
+  }
+
+  /* Favorito y contador del carrito confirman la acción. */
+  .heart-beat svg { animation: heart-beat 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes heart-beat {
+    0% { scale: 0.6; }
+    45% { scale: 1.25; }
+    100% { scale: 1; }
+  }
+
+  /* Cambio de foto: la nueva se destapa sobre el papel. */
+  .photo-in { animation: photo-in 480ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes photo-in { from { opacity: 0.35; clip-path: inset(0 0 14% 0); } }
+
+  /* Páginas internas: la solapa burdeos se despliega bajo la cabecera. */
+  .page-band { animation: band-open 800ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes band-open { from { clip-path: inset(0 0 45% 0); } to { clip-path: inset(0); } }
+
+  /* Diálogos (zoom, guía de tallas): entran y salen; la salida es más corta. */
+  .store dialog {
+    opacity: 0;
+    translate: 0 16px;
+    transition: opacity 180ms, translate 180ms ease-in, display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+  .store dialog::backdrop { opacity: 0; transition: opacity 180ms, display 180ms allow-discrete, overlay 180ms allow-discrete; }
+  .store dialog[open] { opacity: 1; translate: 0 0; transition-duration: 360ms; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  .store dialog[open]::backdrop { opacity: 1; transition-duration: 360ms; }
+  @starting-style {
+    .store dialog[open] { opacity: 0; translate: 0 16px; }
+    .store dialog[open]::backdrop { opacity: 0; }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Titulares de sección: se escriben al llegar a ellos. */
+    .write-on-view {
+      --write: 112%;
+      -webkit-mask: linear-gradient(100deg, #000 calc(var(--write) - 9%), transparent var(--write)) 0 0 / 100% 100% no-repeat;
+      mask: linear-gradient(100deg, #000 calc(var(--write) - 9%), transparent var(--write)) 0 0 / 100% 100% no-repeat;
+      animation: write-on-view linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    @keyframes write-on-view { from { --write: 12%; } to { --write: 112%; } }
+
+    /* Pie: la marca firma al final de la carta (el barrido sobre su propia máscara). */
+    .footer-sign {
+      animation: footer-sign linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+    @keyframes footer-sign { from { clip-path: inset(0 88% 0 0); } to { clip-path: inset(0); } }
+
+    /* Prendas: la foto sale del sobre, con un leve desfase por columna. */
+    .card-in { view-timeline: --card block; }
+    .card-in .t-frame {
+      animation: card-in linear both;
+      animation-timeline: --card;
+      animation-range: entry 0% entry 60%;
+    }
+    .card-in:nth-child(2n) .t-frame { animation-range: entry 10% entry 75%; }
+    @media (min-width: 1024px) {
+      .card-in:nth-child(4n + 2) .t-frame { animation-range: entry 8% entry 68%; }
+      .card-in:nth-child(4n + 3) .t-frame { animation-range: entry 16% entry 76%; }
+      .card-in:nth-child(4n) .t-frame { animation-range: entry 24% entry 84%; }
+    }
+    @keyframes card-in {
+      from { clip-path: inset(26% 0 0 0); translate: 0 36px; }
+      to { clip-path: inset(0); translate: 0 0; }
+    }
+
+    /* Categorías: la foto llega girada, como puesta a mano sobre la mesa. */
+    .cat-in { view-timeline: --cat block; }
+    .cat-in img {
+      animation: cat-in linear both;
+      animation-timeline: --cat;
+      animation-range: entry 0% cover 35%;
+    }
+    @keyframes cat-in { from { rotate: 10deg; translate: 48px 0; } to { rotate: 0deg; translate: 0 0; } }
+
+    /* Cómo pedir: el numeral toma tinta cuando llega su paso. */
+    .how li { view-timeline: --step block; }
+    .how .t-step {
+      animation: step-ink linear both;
+      animation-timeline: --step;
+      animation-range: entry 60% cover 45%;
+    }
+    @keyframes step-ink { from { opacity: 0.2; } to { opacity: 1; } }
+
+    /* La cinta avanza un poco más con el propio scroll. */
+    .ribbon { view-timeline: --ribbon block; }
+    .ribbon-track {
+      animation: ribbon 38s linear infinite, ribbon-pull linear both;
+      animation-timeline: auto, --ribbon;
+    }
+    @keyframes ribbon-pull { to { translate: -140px 0; } }
+  }
+}

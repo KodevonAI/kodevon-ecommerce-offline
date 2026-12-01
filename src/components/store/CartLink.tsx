@@ -14,7 +14,7 @@ export function CartLink() {
     >
       <ShoppingBag className="size-[18px]" strokeWidth={1.75} aria-hidden />
       {count > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center t-count rounded-full px-1 text-[11px] font-semibold leading-none tabular-nums">
+        <span key={count} className="seal-stamp absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center t-count rounded-full px-1 text-[11px] font-semibold leading-none tabular-nums">
           {count > 99 ? "99+" : count}
         </span>
       )}

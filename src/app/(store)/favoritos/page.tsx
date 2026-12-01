@@ -43,7 +43,7 @@ export default function FavoritesPage() {
       )}
       {cards && cards.length > 0 && (
         <div className="mt-10">
-          <ProductGrid products={cards} />
+          <ProductGrid products={cards} priorityCount={4} />
         </div>
       )}
     </div>

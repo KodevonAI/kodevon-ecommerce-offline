@@ -146,3 +146,12 @@ test("la guía de tallas se abre desde el producto", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+
+test("scroll suave activo, y desactivado con movimiento reducido", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("html")).not.toHaveClass(/\blenis\b/);
+});
